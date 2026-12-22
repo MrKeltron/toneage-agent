@@ -1,0 +1,79 @@
+{
+  "brand": "ToneAge Agent",
+  "networks": [
+    {
+      "name": "toneage_agent",
+      "front_man": "toneage_assistant",
+      "hocon": "./toneage_agent.network.json",
+      "description": "Ask about ToneAge's ear-age tone test, what its frequency and age bands mean, and how to protect your hearing — from a snapshot of the public ToneAge pages. Not a medical test.",
+      "tags": [
+        "agentified-website",
+        "companion-assistant"
+      ],
+      "sample_queries": [
+        "How does the ToneAge ear age test work, and where do I take it?",
+        "Which frequencies does the test play, and what does hearing 16,000 Hz suggest?",
+        "What is hearing typically like in your 40s?",
+        "How can I protect my hearing when I use earbuds?",
+        "I didn't hear any tones. What does ToneAge's result mean?",
+        "Can you tell me whether I have hearing loss?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Companion assistant only: no partner sites and no MCP servers. It calls only its own page-local snapshot reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "toneage_agent",
+    "front_man": "toneage_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "toneage_agent",
+        "front_man": "toneage_assistant",
+        "aliases": [
+          "toneage_agent",
+          "toneage_assistant"
+        ],
+        "url": "toneage_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./content-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_site_content",
+      "get_site_records"
+    ]
+  }
+}

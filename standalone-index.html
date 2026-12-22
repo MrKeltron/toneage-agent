@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- ToneAge Agent: companion assistant for the public ToneAge ear age test site.
+     This is the skill's standalone-index.html page for live URL mode. The same page is
+     also saved as index.html so a static host serves it at the folder's root. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ToneAge Agent — companion assistant for the ToneAge ear age test</title>
+    <meta name="description" content="Ask about ToneAge's free ear age test, its frequencies and age bands, hearing by age and hearing protection. Answers come from a snapshot of the public ToneAge pages, with links to the live site. Not a medical test.">
+    <meta name="theme-color" content="#0b1220">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./"><span class="dot"></span>ToneAge Agent</a>
+        <nav class="topnav" aria-label="ToneAge and this page">
+          <a href="https://mrkeltron.github.io/toneage/">Ear age test</a>
+          <a href="https://mrkeltron.github.io/toneage/hearing-age-by-age.html">Hearing age by age</a>
+          <a href="https://mrkeltron.github.io/toneage/protect-hearing.html">Protect your hearing</a>
+          <a href="#assistant">Ask the assistant</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <span class="pill">Companion assistant · Answers from a snapshot saved 2026-12-22</span>
+          <h1 id="page-title">ToneAge <span>Agent</span></h1>
+          <p class="sub">A companion assistant for <a href="https://mrkeltron.github.io/toneage/">ToneAge</a>'s free ear-age tone test. Ask what the test does, what its frequency and age bands mean, what hearing is typically like at different ages, and how to protect your hearing. Answers come from a snapshot of the public ToneAge pages, with links back to the live site.</p>
+          <div class="hero-cta">
+            <a class="btn big" href="https://mrkeltron.github.io/toneage/">Take the ear age test on ToneAge →</a>
+            <a class="btn ghost" href="#assistant">Ask the assistant</a>
+          </div>
+          <p class="hero-note">ToneAge is for fun and general awareness. It is not a medical test and cannot diagnose hearing loss, and neither is this assistant. If you have concerns about your hearing, talk to a hearing professional.</p>
+        </section>
+
+        <section class="live" aria-labelledby="live-heading">
+          <h2 id="live-heading">The live ToneAge pages</h2>
+          <p>This companion does not replace ToneAge. The ear age test runs in your browser on the live ToneAge page — this assistant cannot play or hear the tones for you. Open ToneAge to take the test, then come back here to ask what it means.</p>
+          <div class="cards">
+            <a class="linkcard" href="https://mrkeltron.github.io/toneage/">
+              <h3>Ear age test</h3>
+              <p>Free · 2 minutes · Headphones recommended. Up to seven short tones from 8,000 Hz to 20,000 Hz; each is a pure sine wave. Answer “I hear it” or “I don't hear it” and the page maps the highest tone you heard to a rough age band.</p>
+              <span class="go">Take the test on ToneAge →</span>
+            </a>
+            <a class="linkcard" href="https://mrkeltron.github.io/toneage/hearing-age-by-age.html">
+              <h3>Hearing age by age</h3>
+              <p>A rough guide to what high-frequency hearing is typically like from your teens to 70+, plus what actually affects hearing age and why high frequencies go first.</p>
+              <span class="go">Read the guide on ToneAge →</span>
+            </a>
+            <a class="linkcard" href="https://mrkeltron.github.io/toneage/protect-hearing.html">
+              <h3>Protect your hearing</h3>
+              <p>The 60/60 rule, the “arm's length” test, earplugs at loud events, breaks from earbuds, a simple volume checklist and warning signs worth acting on.</p>
+              <span class="go">Read the guide on ToneAge →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Assistant mount: templates/assistant-section.html, with ToneAge's heading and copy. -->
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask ToneAge Agent</h2>
+          <p>Ask about the tone test, what its frequency and age bands mean, what hearing is typically like at different ages, or how to protect your hearing. Answers come from a snapshot of the public ToneAge pages saved on 2026-12-22, and the assistant links to the source page for what it tells you.</p>
+          <p class="assistant-note">Your messages and the snapshot text the assistant reads go to the LLM provider you choose in the settings below. The assistant cannot run the audio test, hear the tones for you or see your result — take the test on the live ToneAge page. It is not a medical test and cannot diagnose hearing loss.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the links on this page.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </section>
+
+        <section class="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">About this companion</h2>
+          <p>ToneAge Agent is a separate static companion site for <a href="https://mrkeltron.github.io/toneage/">ToneAge</a>. It does not change the live ToneAge site, and it has no accounts, no analytics and no server of its own.</p>
+
+          <h3>What the assistant can do</h3>
+          <ul>
+            <li>Explain how the ToneAge ear age test works and how to take it, and link you to the live test.</li>
+            <li>Read the test's seven tones and the rough age band each highest tone maps to, and explain a band you were shown or a tone you heard — with the caveat that it is a rough, fun estimate, not a hearing exam.</li>
+            <li>Summarise the hearing-age-by-age guide, the 60/60 rule and the other hearing-protection tips, the warning signs, and the pages' answers to common questions.</li>
+            <li>Give the source link for what it tells you, and say when the snapshot does not cover a question.</li>
+          </ul>
+
+          <h3>What it cannot do</h3>
+          <ul>
+            <li>It cannot run the audio test, play or hear the tones, or see your answers or result. The test runs in your browser on the live ToneAge page.</li>
+            <li>It cannot diagnose hearing loss, tell you whether you have hearing loss, or give medical advice. ToneAge is not a medical test; for concerns about your hearing, talk to a hearing professional or audiologist.</li>
+            <li>It cannot save or look up a result, book an appointment, contact ToneAge, or change the live site.</li>
+          </ul>
+
+          <h3>Where the answers come from</h3>
+          <p>A plain-text snapshot of four public ToneAge pages, saved on 2026-12-22: <a href="https://mrkeltron.github.io/toneage/">the ear age test</a>, <a href="https://mrkeltron.github.io/toneage/hearing-age-by-age.html">Hearing age by age</a>, <a href="https://mrkeltron.github.io/toneage/protect-hearing.html">How to protect your hearing</a> and the <a href="https://mrkeltron.github.io/toneage/toneage-privacy.html">ToneAge privacy policy</a>. The snapshot (<a href="site-content.json">site-content.json</a>) does not update by itself, so the live pages may have changed since 2026-12-22; the assistant is told to say so and to give the source link.</p>
+
+          <div class="note">ToneAge is not a medical test and cannot diagnose hearing loss. It is for fun and general awareness. This companion is not medical advice either. If you have concerns about your hearing, talk to a hearing professional.</div>
+
+          <h3>Privacy</h3>
+          <p>This companion page is static and has no server of its own. The assistant runs in your browser and uses your own LLM API key, which you enter in the settings. Your chat messages and the snapshot text the assistant reads are sent to the LLM provider you choose there; the assistant does not send them to ToneAge. The live ToneAge test page runs entirely in your browser and says your answers are not sent anywhere or stored; the <a href="https://mrkeltron.github.io/toneage/toneage-privacy.html">ToneAge privacy policy</a> describes how the ToneAge Android app handles information, including Google AdMob ads. Do not enter personal or health information that you do not want sent to your LLM provider.</p>
+
+          <h3>For agent websites</h3>
+          <p>This site publishes an agent network named <code>toneage_agent</code>. Other agent websites can call it at this site's address followed by <code>/toneage_agent</code>. A calling site's visitor gets the same two read-only public snapshot tools (<code>search_site_content</code> and <code>get_site_records</code>) through the action bridge; there are no writes and no partner sites. See <a href="agent-manifest.json">agent-manifest.json</a>, <a href="toneage_agent.network.json">toneage_agent.network.json</a> and <a href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a>.</p>
+        </section>
+      </main>
+
+      <footer>
+        <span>ToneAge Agent — a companion assistant for <a href="https://mrkeltron.github.io/toneage/">ToneAge</a> by MrKeltron. Built for the Open Agentic Web Challenge.</span>
+        <span><a href="https://mrkeltron.github.io/toneage/toneage-privacy.html">ToneAge privacy</a> · <a href="agent-manifest.json">Agent manifest</a> · <a href="toneage_agent.hocon">Network source</a></span>
+      </footer>
+    </div>
+  </body>
+</html>

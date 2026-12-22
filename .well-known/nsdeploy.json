@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "toneage_agent",
+      "front_man": "toneage_assistant",
+      "aliases": [
+        "toneage_agent",
+        "toneage_assistant"
+      ],
+      "url": "toneage_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,18 @@
+# Headers for hosts that read a _headers file (Netlify and compatible).
+# GitHub Pages sends Access-Control-Allow-Origin: * on its own and ignores this file;
+# it cannot send the sandbox-worker Content-Security-Policy. ToneAge Agent uses no coded
+# tools, so it never starts the sandbox worker. See README.md, "Hosting".
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/toneage_agent.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
